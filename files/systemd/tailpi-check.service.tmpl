@@ -1,0 +1,11 @@
+[Unit]
+Description=Tailpi exit-node readiness check
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=__CHECK_SCRIPT__
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,5 @@
+# tailpi manages host forwarding for Tailscale exit-node support.
+
+net.ipv4.ip_forward = 1
+net.ipv6.conf.all.forwarding = __ENABLE_IPV6_FORWARDING__
+net.ipv6.conf.default.forwarding = __ENABLE_IPV6_FORWARDING__

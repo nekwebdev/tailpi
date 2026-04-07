@@ -1,0 +1,17 @@
+table inet tailpi_exit {
+  chain forward {
+    type filter hook forward priority filter; policy accept;
+
+    ct state established,related accept
+    iifname "__TS_INTERFACE__" oifname "__LAN_INTERFACE__" accept
+    iifname "__LAN_INTERFACE__" oifname "__TS_INTERFACE__" ct state established,related accept
+  }
+}
+
+table ip tailpi_exit_nat {
+  chain postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+
+    oifname "__LAN_INTERFACE__" ip saddr 100.64.0.0/10 masquerade
+  }
+}
